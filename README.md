@@ -37,6 +37,7 @@ Hace lo mismo con winget (`windows/winget.json`). Además deja el modo oscuro, m
 | `.macos` | Script de arranque del Mac |
 | `Brewfile` | Apps y herramientas del Mac |
 | `.zshrc` | Terminal del Mac (aliases: `pj`, `up`, `reload`, `mg`, `cdl`) |
+| `COMANDOS.md` | Qué hace cada comando y alias |
 | `windows/setup.ps1` | Script de arranque de Windows |
 | `windows/winget.json` | Apps de Windows |
 | `windows/profile.ps1` | Perfil de PowerShell (mismos aliases) |
@@ -57,8 +58,15 @@ code --list-extensions > ~/dotfiles/editor/vscode/extensions.txt
 winget export -o $HOME\dotfiles\windows\winget.json   # Windows: guardar apps nuevas
 ```
 
+Todos los comandos y aliases están explicados en [COMANDOS.md](COMANDOS.md).
+
 ## Lo que no está aquí (a mano)
 
-- Llaves SSH (`~/.ssh/lc_*`): cópialas de forma segura, nunca al repo.
+- Llaves SSH: cópialas de forma segura, nunca al repo.
 - Licencias y logins (Adobe, Office, Steam, etc.).
 - Cinema 4D y PSeInt no están en Homebrew: se instalan desde su web.
+- Proyectos y archivos personales: no van en este repo. Cada proyecto vive en su propio repo de GitHub, y el resto va a la nube o a un disco externo.
+
+## Ideas pendientes
+
+- **Generador de contraseñas en la terminal** (como el de [rubenpenap/dotfiles](https://github.com/rubenpenap/dotfiles)): crea una contraseña segura y la copia al portapapeles con un solo comando. Sirve para crear claves de bases de datos, `.env` o tokens de prueba sin salir de la terminal. Por ahora no hace falta: Proton Pass ya genera contraseñas, y en el Mac `openssl rand -base64 24` hace lo mismo.
