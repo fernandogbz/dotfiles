@@ -1,0 +1,170 @@
+﻿{
+    "$schema":  "https://aka.ms/winget-packages.schema.2.0.json",
+    "CreationDate":  "2026-11-26T17:27:29.035-00:00",
+    "Sources":  [
+                    {
+                        "Packages":  [
+                                         {
+                                             "PackageIdentifier":  "Adobe.CreativeCloud"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Amazon.AWSCLI"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Anthropic.Claude"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Anthropic.ClaudeCode"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Anysphere.Cursor"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "ApacheFriends.Xampp.8.2"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Brave.Brave"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "ByteDance.CapCut"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Cloudflare.cloudflared"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Cloudflare.Warp"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "CoreyButler.NVMforWindows"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Discord.Discord"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "EpicGames.EpicGamesLauncher"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Git.Git"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "GitHub.cli"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Google.AntigravityIDE"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Google.Chrome"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Google.Chrome.Dev.EXE"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Gyan.FFmpeg"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Maxon.Cinema4D.2025"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.Office"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.Outlook"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.Teams"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.VisualStudio.2019.BuildTools"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.VisualStudioCode"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Microsoft.WindowsTerminal"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "MongoDB.Compass.Full"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "MongoDB.Server"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Mozilla.Firefox.DeveloperEdition"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oracle.JDK.17"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oracle.MySQL"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oracle.MySQLShell"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oracle.MySQLWorkbench"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oracle.VirtualBox"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Oven-sh.Bun"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Perplexity.Comet"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "PostgreSQL.PostgreSQL.16"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Postman.Postman"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Proton.ProtonDrive"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Proton.ProtonMail"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Proton.ProtonPass"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Proton.ProtonVPN"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Python.Launcher"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Python.Python.3.12"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "RARLab.WinRAR"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "SoftDeluxe.FreeDownloadManager"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Valve.Steam"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "VideoLAN.VLC"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Warp.Warp"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "WiresharkFoundation.Wireshark"
+                                         },
+                                         {
+                                             "PackageIdentifier":  "Zoom.Zoom.EXE"
+                                         }
+                                     ],
+                        "SourceDetails":  {
+                                              "Argument":  "https://cdn.winget.microsoft.com/cache",
+                                              "Identifier":  "Microsoft.Winget.Source_8wekyb3d8bbwe",
+                                              "Name":  "winget",
+                                              "Type":  "Microsoft.PreIndexed.Package"
+                                          }
+                    }
+                ],
+    "WinGetVersion":  "1.29.380"
+}

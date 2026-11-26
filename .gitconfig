@@ -1,0 +1,30 @@
+[user]
+	name = fernandogbz
+	email = 112293116+fernandogbz@users.noreply.github.com
+
+[core]
+	editor = code --wait
+	excludesfile = ~/.gitignore_global
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[push]
+	default = current
+	autoSetupRemote = true
+
+[color]
+	ui = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+# Machine-specific settings (e.g. core.autocrlf on Windows) live here, outside the repo.
+[include]
+	path = ~/.gitconfig.local

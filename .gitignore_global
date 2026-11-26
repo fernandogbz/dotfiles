@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+*.swp
+*~
+.history/
+
+# Logs
+npm-debug.log
+yarn-error.log
