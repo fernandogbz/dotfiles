@@ -65,6 +65,7 @@ Todos los comandos y aliases están explicados en [COMANDOS.md](COMANDOS.md).
 - Llaves SSH: cópialas de forma segura, nunca al repo.
 - Licencias y logins (Adobe, Office, Steam, etc.).
 - Cinema 4D y PSeInt no están en Homebrew: se instalan desde su web.
+- Skills de Claude Code: están en [claude-skills](https://github.com/fernandogbz/claude-skills) (privado). Después del setup, clónalo y sigue su README.
 - Proyectos y archivos personales: no van en este repo. Cada proyecto vive en su propio repo de GitHub, y el resto va a la nube o a un disco externo.
 
 ## Ideas pendientes
