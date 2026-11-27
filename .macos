@@ -163,4 +163,22 @@ if ! gh auth status >/dev/null 2>&1; then
 fi
 gh auth setup-git
 
+###############################################################################
+log "Skills de Claude Code"
+###############################################################################
+# Repo privado: va después de gh auth
+SKILLS="$HOME/claude-skills"
+if [[ -d "$SKILLS/.git" ]]; then
+  git -C "$SKILLS" pull --ff-only
+else
+  gh repo clone fernandogbz/claude-skills "$SKILLS"
+fi
+if [[ -d "$SKILLS/skills" ]]; then
+  mkdir -p "$HOME/.claude/skills"
+  cp -R "$SKILLS"/skills/* "$HOME/.claude/skills/"
+  for d in "$HOME"/.claude/skills/*/scripts; do
+    [[ -f "$d/package.json" ]] && (cd "$d" && npm install --silent)
+  done
+fi
+
 log "Listo. Cierra y abre la terminal (algunos ajustes piden reiniciar sesión)."

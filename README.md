@@ -19,6 +19,7 @@ Hace esto:
 5. Instala Node LTS con nvm, más `opencode-ai` y `@playwright/cli`.
 6. Aplica los ajustes de macOS: modo oscuro, Finder con extensiones y archivos ocultos visibles, Dock, teclado y capturas.
 7. Inicia sesión en GitHub con `gh auth login`.
+8. Clona [claude-skills](https://github.com/fernandogbz/claude-skills) en `~/claude-skills` y copia las skills a `~/.claude/skills`.
 
 ## PC Windows nuevo
 
@@ -65,7 +66,7 @@ Todos los comandos y aliases están explicados en [COMANDOS.md](COMANDOS.md).
 - Llaves SSH: cópialas de forma segura, nunca al repo.
 - Licencias y logins (Adobe, Office, Steam, etc.).
 - Cinema 4D y PSeInt no están en Homebrew: se instalan desde su web.
-- Skills de Claude Code: están en [claude-skills](https://github.com/fernandogbz/claude-skills) (privado). Después del setup, clónalo y sigue su README.
+- Skills de Claude Code: están en [claude-skills](https://github.com/fernandogbz/claude-skills) (privado). En el Mac el script lo instala solo; en Windows, clónalo y sigue su README.
 - Proyectos y archivos personales: no van en este repo. Cada proyecto vive en su propio repo de GitHub, y el resto va a la nube o a un disco externo.
 
 ## Ideas pendientes
