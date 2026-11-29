@@ -127,4 +127,21 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
   gh auth setup-git
 }
 
+###############################################################################
+Write-Step 'Skills de Claude Code'
+###############################################################################
+# Repo privado: va después de gh auth
+$Skills = "$HOME\claude-skills"
+if (Test-Path "$Skills\.git") { git -C $Skills pull --ff-only }
+elseif (Get-Command gh -ErrorAction SilentlyContinue) { gh repo clone fernandogbz/claude-skills $Skills }
+if (Test-Path "$Skills\skills") {
+  New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+  Copy-Item "$Skills\skills\*" "$HOME\.claude\skills\" -Recurse -Force
+  if (Get-Command npm -ErrorAction SilentlyContinue) {
+    Get-ChildItem "$HOME\.claude\skills\*\scripts\package.json" -ErrorAction SilentlyContinue | ForEach-Object {
+      Push-Location $_.DirectoryName; npm install --silent; Pop-Location
+    }
+  }
+} else { Write-Host '  no se pudo clonar claude-skills; corre el script de nuevo después de gh auth login' }
+
 Write-Step 'Listo. Reinicia el PC para que todo quede aplicado.'

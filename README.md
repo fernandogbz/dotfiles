@@ -29,7 +29,7 @@ Abre PowerShell **como administrador** y corre:
 Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercontent.com/fernandogbz/dotfiles/main/windows/setup.ps1 | iex
 ```
 
-Hace lo mismo con winget (`windows/winget.json`). Además deja el modo oscuro, muestra extensiones y archivos ocultos, ajusta la barra de tareas y quita las apps preinstaladas que no uso.
+Hace lo mismo con winget (`windows/winget.json`). Además deja el modo oscuro, muestra extensiones y archivos ocultos, ajusta la barra de tareas, quita las apps preinstaladas que no uso e instala las skills de Claude Code.
 
 ## Estructura
 
@@ -66,7 +66,7 @@ Todos los comandos y aliases están explicados en [COMANDOS.md](COMANDOS.md).
 - Llaves SSH: cópialas de forma segura, nunca al repo.
 - Licencias y logins (Adobe, Office, Steam, etc.).
 - Cinema 4D y PSeInt no están en Homebrew: se instalan desde su web.
-- Skills de Claude Code: están en [claude-skills](https://github.com/fernandogbz/claude-skills) (privado). En el Mac el script lo instala solo; en Windows, clónalo y sigue su README.
+- Skills de Claude Code: están en [claude-skills](https://github.com/fernandogbz/claude-skills) (privado). Los dos scripts lo clonan en `~/claude-skills` y copian las skills a `~/.claude/skills`.
 - Proyectos y archivos personales: no van en este repo. Cada proyecto vive en su propio repo de GitHub, y el resto va a la nube o a un disco externo.
 
 ## Ideas pendientes
