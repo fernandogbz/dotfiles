@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Configura un Mac nuevo de Fernando (fernandogbz).
-# Uso:  curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos | bash
+# Uso:  bash -c "$(curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos)"
+# (no con "curl | bash": brew, npm o git podrían leer del teclado y comerse el resto del script)
 # Se puede volver a correr: lo que ya está instalado se salta.
 set -o pipefail  # sin -u: nvm.sh falla con variables no definidas
 

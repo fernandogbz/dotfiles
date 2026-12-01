@@ -7,7 +7,7 @@ Mi configuración (fernandogbz) para dejar un computador nuevo listo con un solo
 Abre la Terminal y corre:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos | bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos)"
 ```
 
 Hace esto:

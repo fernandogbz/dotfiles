@@ -37,7 +37,7 @@ Los más útiles. La lista completa se ve con `alias | grep git`.
 
 | Comando | Qué hace |
 | --- | --- |
-| `curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos \| bash` | Configura un Mac desde cero |
+| `bash -c "$(curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos)"` | Configura un Mac desde cero |
 | `Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercontent.com/fernandogbz/dotfiles/main/windows/setup.ps1 \| iex` | Configura un PC Windows desde cero (PowerShell como administrador) |
 | `gh repo list fernandogbz --limit 200 --json name -q '.[].name' \| xargs -I{} gh repo clone fernandogbz/{}` | Clona todos mis repos de GitHub en la carpeta actual (Mac). Córrelo dentro de `pj` |
 
