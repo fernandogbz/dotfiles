@@ -14,12 +14,11 @@ Hace esto:
 
 1. Instala Homebrew y clona este repo en `~/dotfiles`.
 2. Instala todo lo del `Brewfile` (apps, herramientas, bases de datos, fuente JetBrains Mono).
-3. Instala oh-my-zsh y enlaza `.zshrc`, `.gitconfig`, `.gitignore_global`, los settings de VS Code/Cursor y los de Claude Code.
-4. Instala las extensiones de VS Code y Cursor.
-5. Instala Node LTS con nvm, más `opencode-ai` y `@playwright/cli`.
-6. Aplica los ajustes de macOS: modo oscuro, Finder con extensiones y archivos ocultos visibles, Dock, teclado y capturas.
-7. Inicia sesión en GitHub con `gh auth login`.
-8. Clona [claude-skills](https://github.com/fernandogbz/claude-skills) en `~/claude-skills` y copia las skills a `~/.claude/skills`.
+3. Instala oh-my-zsh y enlaza `.zshrc`, `.gitconfig`, `.gitignore_global`.
+4. Instala Node LTS con nvm, más `opencode-ai` y `@playwright/cli`.
+5. Aplica los ajustes de macOS: modo oscuro, Finder con extensiones y archivos ocultos visibles, Dock visible, acentos al mantener una tecla y capturas en `Imágenes/Capturas de pantalla`.
+6. Inicia sesión en GitHub con `gh auth login`.
+7. Clona [claude-skills](https://github.com/fernandogbz/claude-skills) en `~/claude-skills` y copia las skills a `~/.claude/skills`.
 
 ## PC Windows nuevo
 
@@ -43,16 +42,15 @@ Hace lo mismo con winget (`windows/winget.json`). Además deja el modo oscuro, m
 | `windows/winget.json` | Apps de Windows |
 | `windows/profile.ps1` | Perfil de PowerShell (mismos aliases) |
 | `.gitconfig`, `.gitignore_global` | Git, en ambos sistemas |
-| `editor/` | Settings, atajos y extensiones de VS Code y Cursor |
-| `claude/settings.json` | Settings de Claude Code |
 
-Los archivos se **enlazan** (symlink): si cambias un ajuste en VS Code, el cambio queda en este repo. Después solo haces commit.
+Los archivos se **enlazan** (symlink): si cambias `.zshrc` o `.gitconfig`, el cambio queda en este repo. Después solo haces commit.
+
+VS Code y Cursor no están aquí: sus settings y extensiones se respaldan con *Settings Sync* (sesión de GitHub en el editor).
 
 ## Mantenerlo al día
 
 ```bash
 brew bundle dump --force --file ~/dotfiles/Brewfile   # Mac: guardar apps nuevas
-code --list-extensions > ~/dotfiles/editor/vscode/extensions.txt
 ```
 
 ```powershell

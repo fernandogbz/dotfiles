@@ -48,26 +48,8 @@ Write-Step 'Archivos de configuración'
 ###############################################################################
 New-DotLink "$Dotfiles\.gitconfig"            "$HOME\.gitconfig"
 New-DotLink "$Dotfiles\.gitignore_global"     "$HOME\.gitignore_global"
-New-DotLink "$Dotfiles\claude\settings.json"  "$HOME\.claude\settings.json"
 New-DotLink "$Dotfiles\windows\profile.ps1"   $PROFILE.CurrentUserAllHosts
 git config --file "$HOME\.gitconfig.local" core.autocrlf true
-
-foreach ($pair in @(@('vscode', 'Code'), @('cursor', 'Cursor'))) {
-  New-DotLink "$Dotfiles\editor\$($pair[0])\settings.json" "$env:APPDATA\$($pair[1])\User\settings.json"
-  New-DotLink "$Dotfiles\editor\keybindings.json"          "$env:APPDATA\$($pair[1])\User\keybindings.json"
-}
-
-###############################################################################
-Write-Step 'Extensiones de VS Code y Cursor'
-###############################################################################
-foreach ($pair in @(@('vscode', 'code'), @('cursor', 'cursor'))) {
-  if (Get-Command $pair[1] -ErrorAction SilentlyContinue) {
-    Get-Content "$Dotfiles\editor\$($pair[0])\extensions.txt" | Where-Object { $_ } | ForEach-Object {
-      & $pair[1] --install-extension $_ --force | Out-Null
-      if ($LASTEXITCODE -ne 0) { Write-Host "  falló $_ en $($pair[1])" }
-    }
-  } else { Write-Host "  '$($pair[1])' no está en el PATH; vuelve a correr el script tras reiniciar" }
-}
 
 ###############################################################################
 Write-Step 'Node (nvm) y paquetes globales'

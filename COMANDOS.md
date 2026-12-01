@@ -39,7 +39,6 @@ Los más útiles. La lista completa se ve con `alias | grep git`.
 | --- | --- |
 | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/fernandogbz/dotfiles/main/.macos)"` | Configura un Mac desde cero |
 | `Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercontent.com/fernandogbz/dotfiles/main/windows/setup.ps1 \| iex` | Configura un PC Windows desde cero (PowerShell como administrador) |
-| `gh repo list fernandogbz --limit 200 --json name -q '.[].name' \| xargs -I{} gh repo clone fernandogbz/{}` | Clona todos mis repos de GitHub en la carpeta actual (Mac). Córrelo dentro de `pj` |
 
 ## Mantener el repo al día
 
@@ -47,10 +46,9 @@ Los más útiles. La lista completa se ve con `alias | grep git`.
 | --- | --- |
 | `brew bundle dump --force --file ~/dotfiles/Brewfile` | Mac: guarda en el `Brewfile` las apps que instalaste a mano |
 | `winget export -o $HOME\dotfiles\windows\winget.json` | Windows: lo mismo con winget |
-| `code --list-extensions > ~/dotfiles/editor/vscode/extensions.txt` | Guarda las extensiones de VS Code (para Cursor: `cursor --list-extensions > ~/dotfiles/editor/cursor/extensions.txt`) |
 | `cd ~/dotfiles && gaa && gcmsg "update" && gp` | Sube los cambios del repo a GitHub |
 
-Los settings de VS Code, Cursor, git y Claude Code están enlazados al repo, así que cualquier cambio que hagas en esas apps ya queda en `~/dotfiles`. Solo falta el commit.
+`.zshrc`, `.gitconfig` y `.gitignore_global` están enlazados al repo, así que si los editas el cambio ya queda en `~/dotfiles`. Solo falta el commit.
 
 ## Homebrew (Mac)
 

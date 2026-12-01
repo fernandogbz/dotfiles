@@ -62,29 +62,7 @@ fi
 link "$DOTFILES/.zshrc"            "$HOME/.zshrc"
 link "$DOTFILES/.gitconfig"        "$HOME/.gitconfig"
 link "$DOTFILES/.gitignore_global" "$HOME/.gitignore_global"
-link "$DOTFILES/claude/settings.json" "$HOME/.claude/settings.json"
 git config --file "$HOME/.gitconfig.local" core.autocrlf input
-
-APP_SUPPORT="$HOME/Library/Application Support"
-for pair in "vscode:Code" "cursor:Cursor"; do
-  dir="${pair%%:*}" app="${pair##*:}"
-  link "$DOTFILES/editor/$dir/settings.json" "$APP_SUPPORT/$app/User/settings.json"
-  link "$DOTFILES/editor/keybindings.json"   "$APP_SUPPORT/$app/User/keybindings.json"
-done
-
-###############################################################################
-log "Extensiones de VS Code y Cursor"
-###############################################################################
-for pair in "vscode:code" "cursor:cursor"; do
-  dir="${pair%%:*}" cli="${pair##*:}"
-  if command -v "$cli" >/dev/null 2>&1; then
-    while read -r ext; do
-      [[ -n "$ext" ]] && "$cli" --install-extension "$ext" --force >/dev/null || echo "  falló $ext en $cli"
-    done < "$DOTFILES/editor/$dir/extensions.txt"
-  else
-    echo "  '$cli' no está en el PATH; abre la app una vez y vuelve a correr este script"
-  fi
-done
 
 ###############################################################################
 log "Node (nvm) y paquetes globales"
@@ -107,15 +85,15 @@ osascript -e 'tell application "System Settings" to quit' 2>/dev/null
 # Modo oscuro
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 
-# Escribir código sin que el sistema "corrija" nada
-defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+# Autocorrector, mayúsculas y comillas inteligentes: activados (como viene el Mac)
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool true
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool true
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool true
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool true
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool true
 
-# Teclado: repetición rápida al mantener una tecla
-defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+# Teclado: mantener una letra muestra sus acentos (á, ñ...); las demás teclas se repiten rápido
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
@@ -140,19 +118,15 @@ chflags nohidden "$HOME/Library"
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
-# Dock: ocultar solo, sin apps recientes
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock autohide-delay -float 0
+# Dock (la barra de apps de abajo): siempre visible, sin apps recientes
+defaults write com.apple.dock autohide -bool false
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock minimize-to-application -bool true
 
-# Capturas de pantalla en el Escritorio, en PNG
-defaults write com.apple.screencapture location -string "$HOME/Desktop"
+# Capturas de pantalla en Imágenes/Capturas de pantalla, en PNG
+mkdir -p "$HOME/Pictures/Capturas de pantalla"
+defaults write com.apple.screencapture location -string "$HOME/Pictures/Capturas de pantalla"
 defaults write com.apple.screencapture type -string "png"
-
-# Pedir clave apenas se bloquea la pantalla
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 0
 
 killall Finder Dock SystemUIServer >/dev/null 2>&1
 
