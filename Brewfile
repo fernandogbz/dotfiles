@@ -36,10 +36,6 @@ cask "font-jetbrains-mono"
 
 # Navegadores
 cask "brave-browser"
-cask "google-chrome"
-cask "google-chrome@dev"
-cask "firefox@developer-edition"
-cask "comet"
 
 # Trabajo
 cask "microsoft-office"
