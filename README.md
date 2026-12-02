@@ -44,7 +44,9 @@ Los ajustes del Mac (Dock, Finder, teclado) no se tocan: quedan como vienen de f
 | `windows/profile.ps1` | Perfil de PowerShell (mismos aliases) |
 | `.gitconfig`, `.gitignore_global` | Git, en ambos sistemas |
 
-Los archivos se **enlazan** (symlink): si cambias `.zshrc` o `.gitconfig`, el cambio queda en este repo. Después solo haces commit.
+Los archivos se **enlazan** (symlink): si cambias `.zshrc` o `.gitconfig`, el cambio queda en este repo. Si ya existe un archivo de configuración, el instalador lo guarda como `.bak`, `.bak.1`, etc., sin pisar respaldos anteriores.
+
+Si el instalador no puede obtener el repo o faltan archivos requeridos, se detiene antes de enlazar tu configuración. Si ves «Configuración incompleta», revisa los errores o advertencias antes de volver a correr el setup.
 
 VS Code y Cursor no están aquí: sus settings y extensiones se respaldan con *Settings Sync* (sesión de GitHub en el editor).
 
