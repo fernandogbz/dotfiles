@@ -103,4 +103,4 @@ if [[ -d "$SKILLS/skills" ]]; then
   done
 fi
 
-log "Listo. Cierra y abre la terminal (algunos ajustes piden reiniciar sesión)."
+log "Listo. Cierra y abre la terminal para que cargue la configuración nueva."

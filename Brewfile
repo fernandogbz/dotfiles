@@ -19,7 +19,7 @@ brew "mongodb/brew/mongodb-community"
 
 # Desarrollo
 cask "visual-studio-code"
-cask "cursor"
+cask "grok-build-app"         # Cursor (ahora se llama Grok Build)
 cask "antigravity"
 cask "claude"
 cask "claude-code"
