@@ -35,6 +35,47 @@ try {
   }
 } catch { $failures += $_.Exception.Message }
 
+# Git may already be installed even when winget exits nonzero; the refreshed PATH decides.
+$cloneError = 'No se pudo clonar el repo dotfiles (código 23).'
+foreach ($case in @(@(42, $true, $cloneError), @(0, $true, $cloneError), @(
+    42, $false, 'Git no está disponible en el PATH (winget install: código 42).'), @(
+    0, $false, 'Git no está disponible en el PATH (winget install: código 0).'))) {
+  try {
+    & {
+      $wingetExit, $available, $expected = $case
+      $calls = [System.Collections.Generic.List[string]]::new()
+      $mockSetup = [scriptblock]::Create(($setupText.Replace('$HOME', '$scratch') -replace '(?m)^  \$env:Path = .*', '  $calls.Add(''refresh'')'))
+      function Get-Command {
+        [CmdletBinding()] param($Name)
+        switch ($Name) {
+          'winget' { 'mock winget' }
+          'git' { if ($available -and $calls.Contains('refresh')) { 'mock git' } }
+          default { throw "Unstubbed command lookup: $Name" }
+        }
+      }
+      function winget {
+        if ($args[0] -ne 'install' -or $args[2] -ne 'Git.Git') { throw 'Unstubbed winget invocation' }
+        $calls.Add('install')
+        Set-Variable -Name LASTEXITCODE -Scope 1 -Value $wingetExit
+      }
+      function git {
+        if ($args[0] -ne 'clone') { throw 'Unstubbed Git invocation' }
+        $calls.Add('clone')
+        Set-Variable -Name LASTEXITCODE -Scope 1 -Value 23
+      }
+      $caught = $null
+      $output = @()
+      try { & $mockSetup 6>&1 3>&1 2>&1 | ForEach-Object { $output += $_ } } catch { $caught = $_.Exception.Message }
+      $expectedCalls = if ($available) { 'install,refresh,clone' } else { 'install,refresh' }
+      $expectedOutput = "Hola $env:USERNAME, vamos a configurar este PC.`n`n==> Repo dotfiles en $(Join-Path $scratch dotfiles)"
+      if ($caught -cne $expected -or ($calls -join ',') -cne $expectedCalls -or
+          ($output -join "`n") -cne $expectedOutput -or (Get-ChildItem -LiteralPath $scratch -Force)) {
+        throw "FAIL: winget exit $wingetExit, Git available ${available}: $caught; calls: $calls"
+      }
+    }
+  } catch { $failures += $_.Exception.Message }
+}
+
 try {
   foreach ($name in 'Assert-SourceFile', 'New-DotLink') {
     $function = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $false)

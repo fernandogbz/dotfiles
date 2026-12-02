@@ -50,9 +50,11 @@ Write-Step "Repo dotfiles en $Dotfiles"
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw 'No se encontró winget.' }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   winget install --id Git.Git --exact --silent --accept-source-agreements --accept-package-agreements
-  if ($LASTEXITCODE -ne 0) { throw "No se pudo instalar Git (código $LASTEXITCODE)." }
+  $gitInstallExitCode = $LASTEXITCODE
   Update-PathFromRegistry
-  if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git no está disponible en el PATH.' }
+  if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    throw "Git no está disponible en el PATH (winget install: código $gitInstallExitCode)."
+  }
 }
 if (Test-Path -LiteralPath "$Dotfiles\.git") {
   git -C $Dotfiles pull --ff-only

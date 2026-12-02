@@ -65,4 +65,34 @@ MOCK_GIT_RESULT=0 bash "$root/.macos" > "$scratch/stdout" 2> "$scratch/stderr" |
 [[ "$status" == 1 && ! -s "$HOME/git-calls" ]]
 ! grep -q 'Listo' "$scratch/stdout" || exit 1
 grep -Fxq 'No se pudo aplicar el entorno de Homebrew.' "$scratch/stderr"
+# Exercise standard-path discovery on both a rerun and a fresh install, with neither real prefix in play.
+prefix="$scratch/standard"
+mkdir -p "$prefix/bin" "$scratch/no-brew"
+sed "s|/opt/homebrew/bin/brew|$prefix/bin/brew|g; s|/usr/local/bin/brew|$scratch/other/bin/brew|g" "$root/.macos" > "$scratch/setup"
+for cmd in sudo sleep git; do ln -s "$scratch/bin/$cmd" "$scratch/no-brew/$cmd"; done
+for cmd in whoami grep; do ln -s "$(command -v "$cmd")" "$scratch/no-brew/$cmd"; done
+printf '#!/bin/bash\nexit 0\n' > "$scratch/fake-brew"
+cp "$scratch/fake-brew" "$prefix/bin/brew"
+chmod +x "$scratch/fake-brew" "$prefix/bin/brew"
+# shellcheck disable=SC2016
+printf '#!/bin/bash\nprintf "download\\n" >> "$HOME/downloads"\nprintf "/bin/cp %%q %%q\\n" %q %q\n' "$scratch/fake-brew" "$prefix/bin/brew" > "$scratch/no-brew/curl"
+chmod +x "$scratch/no-brew/curl"
+for scenario in rerun install; do
+  export HOME="$scratch/$scenario"
+  mkdir -p "$HOME"
+  if [[ "$scenario" == install ]]; then mv "$prefix/bin/brew" "$scratch/used-brew"; fi
+  status=0
+  PATH="$scratch/no-brew" /bin/bash "$scratch/setup" > "$scratch/stdout" 2> "$scratch/stderr" || status=$?
+  if [[ "$scenario" == rerun && -e "$HOME/downloads" ]]; then
+    echo 'FAIL: Homebrew rerun downloaded the installer despite the executable at the standard path' >&2
+    exit 1
+  fi
+  expected_stdout=$(printf 'Hola %s, vamos a configurar este Mac.\n\n\033[1;32m==> Homebrew\033[0m\n\n\033[1;32m==> Repo dotfiles en %s/dotfiles\033[0m\n' "$(whoami)" "$HOME")
+  if [[ "$status" != 23 || ! -f "$HOME/git-calls" || $(<"$HOME/git-calls") != clone || $(<"$scratch/stderr") != 'No se pudo clonar el repo dotfiles.' ||
+    $(<"$scratch/stdout") != "$expected_stdout" || -e "$HOME/dotfiles" ]] || ! grep -Fxq "eval \"\$($prefix/bin/brew shellenv)\"" "$HOME/.zprofile" ||
+    { [[ "$scenario" == install ]] && [[ ! -f "$HOME/downloads" || $(<"$HOME/downloads") != download ]]; }; then
+    printf 'FAIL: Homebrew %s status=%s: %s\n' "$scenario" "$status" "$(<"$scratch/stderr")" >&2
+    exit 1
+  fi
+done
 printf 'macOS bootstrap regression checks passed\n'

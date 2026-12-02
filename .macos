@@ -47,14 +47,26 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 ###############################################################################
 log "Homebrew"
 ###############################################################################
-BREW_BIN=$(command -v brew) || {
+find_brew() {
+  local candidate
+  if candidate=$(command -v brew) && [[ -x "$candidate" ]]; then
+    printf '%s\n' "$candidate"
+    return
+  fi
+  for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$candidate" ]]; then
+      printf '%s\n' "$candidate"
+      return
+    fi
+  done
+  return 1
+}
+
+if ! BREW_BIN=$(find_brew); then
   installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh) || fail "$?" 'No se pudo descargar el instalador de Homebrew.'
   NONINTERACTIVE=1 /bin/bash -c "$installer" || fail "$?" 'No se pudo instalar Homebrew.'
-  for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-    if [[ -x "$candidate" ]]; then BREW_BIN="$candidate"; break; fi
-  done
-}
-[[ -x "$BREW_BIN" ]] || fail 1 'No se encontró Homebrew después de instalarlo.'
+  BREW_BIN=$(find_brew) || fail 1 'No se encontró Homebrew después de instalarlo.'
+fi
 brew_env=$("$BREW_BIN" shellenv) || fail "$?" 'No se pudo cargar el entorno de Homebrew.'
 eval "$brew_env" || fail "$?" 'No se pudo aplicar el entorno de Homebrew.'
 grep -Fqs 'brew shellenv' "$HOME/.zprofile" || echo "eval \"\$($BREW_BIN shellenv)\"" >> "$HOME/.zprofile" || fail "$?" 'No se pudo configurar Homebrew en .zprofile.'
