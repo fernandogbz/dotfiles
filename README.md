@@ -16,9 +16,8 @@ Hace esto:
 2. Instala todo lo del `Brewfile` (apps, herramientas, bases de datos, fuente JetBrains Mono).
 3. Instala oh-my-zsh y enlaza `.zshrc`, `.gitconfig`, `.gitignore_global`.
 4. Instala Node LTS con nvm, más `opencode-ai` y `@playwright/cli`.
-5. Aplica los ajustes de macOS: modo oscuro, Finder con extensiones y archivos ocultos visibles, Dock visible, acentos al mantener una tecla y capturas en `Imágenes/Capturas de pantalla`.
-6. Inicia sesión en GitHub con `gh auth login`.
-7. Clona [claude-skills](https://github.com/fernandogbz/claude-skills) en `~/claude-skills` y copia las skills a `~/.claude/skills`.
+5. Inicia sesión en GitHub con `gh auth login`.
+6. Clona [claude-skills](https://github.com/fernandogbz/claude-skills) en `~/claude-skills` y copia las skills a `~/.claude/skills`.
 
 ## PC Windows nuevo
 
@@ -29,6 +28,8 @@ Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercont
 ```
 
 Hace lo mismo con winget (`windows/winget.json`). Además deja el modo oscuro, muestra extensiones y archivos ocultos, ajusta la barra de tareas, quita las apps preinstaladas que no uso e instala las skills de Claude Code.
+
+Los ajustes del Mac (Dock, Finder, teclado) no se tocan: quedan como vienen de fábrica.
 
 ## Estructura
 

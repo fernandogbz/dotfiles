@@ -78,59 +78,6 @@ npm install -g opencode-ai @playwright/cli
 mkdir -p "$HOME/Documents/Programming/Projects"
 
 ###############################################################################
-log "Ajustes de macOS"
-###############################################################################
-osascript -e 'tell application "System Settings" to quit' 2>/dev/null
-
-# Modo oscuro
-defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
-
-# Autocorrector, mayúsculas y comillas inteligentes: activados (como viene el Mac)
-defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool true
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool true
-defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool true
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool true
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool true
-
-# Teclado: mantener una letra muestra sus acentos (á, ñ...); las demás teclas se repiten rápido
-defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool true
-defaults write NSGlobalDomain KeyRepeat -int 2
-defaults write NSGlobalDomain InitialKeyRepeat -int 15
-
-# Diálogos de guardar e imprimir expandidos, y guardar en disco (no en iCloud)
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
-defaults write NSGlobalDomain PMPrintingExpandedStateForPrint -bool true
-defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
-
-# Finder: como lo tienes en Windows (extensiones y archivos ocultos visibles)
-defaults write NSGlobalDomain AppleShowAllExtensions -bool true
-defaults write com.apple.finder AppleShowAllFiles -bool true
-defaults write com.apple.finder ShowPathbar -bool true
-defaults write com.apple.finder ShowStatusBar -bool true
-defaults write com.apple.finder _FXSortFoldersFirst -bool true
-defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"        # buscar en la carpeta actual
-defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
-defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"       # vista de lista
-defaults write com.apple.finder NewWindowTarget -string "PfHm"            # abrir en la carpeta de usuario
-chflags nohidden "$HOME/Library"
-
-# No crear .DS_Store en red ni USB
-defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
-defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
-
-# Dock (la barra de apps de abajo): siempre visible, sin apps recientes
-defaults write com.apple.dock autohide -bool false
-defaults write com.apple.dock show-recents -bool false
-defaults write com.apple.dock minimize-to-application -bool true
-
-# Capturas de pantalla en Imágenes/Capturas de pantalla, en PNG
-mkdir -p "$HOME/Pictures/Capturas de pantalla"
-defaults write com.apple.screencapture location -string "$HOME/Pictures/Capturas de pantalla"
-defaults write com.apple.screencapture type -string "png"
-
-killall Finder Dock SystemUIServer >/dev/null 2>&1
-
-###############################################################################
 log "GitHub"
 ###############################################################################
 if ! gh auth status >/dev/null 2>&1; then
