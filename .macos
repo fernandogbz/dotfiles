@@ -9,13 +9,31 @@ REPO_URL="https://github.com/fernandogbz/dotfiles.git"
 DOTFILES="$HOME/dotfiles"
 
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
+fail() { local status="$1"; shift; printf '%s\n' "$*" >&2; exit "$status"; }
+incomplete=0
+warn() { printf '%s\n' "$*" >&2; incomplete=1; }
 
-# Enlaza target -> source; si ya había un archivo real, lo guarda como .bak
+require_file() {
+  [[ -f "$1" ]] || { printf 'No existe el archivo de origen: %s\n' "$1" >&2; return 1; }
+}
+
+# Preserve existing backups; use .bak, .bak.1, .bak.2, and so on.
 link() {
-  local source="$1" target="$2"
-  mkdir -p "$(dirname "$target")"
+  local source="$1" target="$2" backup suffix=0
+  require_file "$source" || return 1
+  if [[ -d "$target" && ! -L "$target" ]]; then
+    printf 'No se reemplazará el directorio: %s\n' "$target" >&2
+    return 1
+  fi
+  mkdir -p "$(dirname "$target")" || return
   if [[ -e "$target" && ! -L "$target" ]]; then
-    mv "$target" "$target.bak"
+    backup="$target.bak"
+    while [[ -e "$backup" || -L "$backup" ]]; do
+      suffix=$((suffix + 1))
+      backup="$target.bak.$suffix"
+    done
+    mv -n "$target" "$backup" || return
+    [[ ! -e "$target" && ! -L "$target" ]] || return 1
   fi
   ln -sfn "$source" "$target"
 }
@@ -23,46 +41,57 @@ link() {
 echo "Hola $(whoami), vamos a configurar este Mac."
 
 # Pide la clave de administrador una vez y la mantiene viva hasta terminar
-sudo -v
+sudo -v || fail "$?" 'No se pudo obtener acceso de administrador.'
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 ###############################################################################
 log "Homebrew"
 ###############################################################################
-if ! command -v brew >/dev/null 2>&1; then
-  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-fi
-BREW_BIN="$(command -v brew || ls /opt/homebrew/bin/brew /usr/local/bin/brew 2>/dev/null | head -1)"
-[[ -x "$BREW_BIN" ]] || { echo "No se encontró Homebrew después de instalarlo"; exit 1; }
-eval "$("$BREW_BIN" shellenv)"
-grep -Fqs 'brew shellenv' "$HOME/.zprofile" || echo "eval \"\$($BREW_BIN shellenv)\"" >> "$HOME/.zprofile"
+BREW_BIN=$(command -v brew) || {
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh) || fail "$?" 'No se pudo descargar el instalador de Homebrew.'
+  NONINTERACTIVE=1 /bin/bash -c "$installer" || fail "$?" 'No se pudo instalar Homebrew.'
+  for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$candidate" ]]; then BREW_BIN="$candidate"; break; fi
+  done
+}
+[[ -x "$BREW_BIN" ]] || fail 1 'No se encontró Homebrew después de instalarlo.'
+brew_env=$("$BREW_BIN" shellenv) || fail "$?" 'No se pudo cargar el entorno de Homebrew.'
+eval "$brew_env" || fail "$?" 'No se pudo aplicar el entorno de Homebrew.'
+grep -Fqs 'brew shellenv' "$HOME/.zprofile" || echo "eval \"\$($BREW_BIN shellenv)\"" >> "$HOME/.zprofile" || fail "$?" 'No se pudo configurar Homebrew en .zprofile.'
 
 ###############################################################################
 log "Repo dotfiles en $DOTFILES"
 ###############################################################################
 if [[ -d "$DOTFILES/.git" ]]; then
-  git -C "$DOTFILES" pull --ff-only
+  git -C "$DOTFILES" pull --ff-only || fail "$?" 'No se pudo actualizar el repo dotfiles.'
 else
-  git clone "$REPO_URL" "$DOTFILES"
+  git clone "$REPO_URL" "$DOTFILES" || fail "$?" 'No se pudo clonar el repo dotfiles.'
 fi
+for file in Brewfile .zshrc .gitconfig .gitignore_global; do
+  require_file "$DOTFILES/$file" || exit 1
+done
 
 ###############################################################################
 log "Programas (Brewfile)"
 ###############################################################################
 # Si una app falla, brew sigue con las demás y avisa al final
-brew bundle --file "$DOTFILES/Brewfile" || echo "Algunos paquetes fallaron; revisa el mensaje de arriba."
+brew bundle --file "$DOTFILES/Brewfile" || warn 'Algunos paquetes de Homebrew fallaron.'
 
 ###############################################################################
 log "oh-my-zsh y archivos de configuración"
 ###############################################################################
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-  RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+  if installer=$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh); then
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$installer" || warn 'No se pudo instalar oh-my-zsh.'
+  else
+    warn 'No se pudo descargar oh-my-zsh.'
+  fi
 fi
 
-link "$DOTFILES/.zshrc"            "$HOME/.zshrc"
-link "$DOTFILES/.gitconfig"        "$HOME/.gitconfig"
-link "$DOTFILES/.gitignore_global" "$HOME/.gitignore_global"
-git config --file "$HOME/.gitconfig.local" core.autocrlf input
+for file in .zshrc .gitconfig .gitignore_global; do
+  link "$DOTFILES/$file" "$HOME/$file" || fail "$?" "No se pudo configurar $HOME/$file."
+done
+git config --file "$HOME/.gitconfig.local" core.autocrlf input || fail "$?" 'No se pudo configurar Git.'
 
 ###############################################################################
 log "Node (nvm) y paquetes globales"
@@ -70,20 +99,21 @@ log "Node (nvm) y paquetes globales"
 export NVM_DIR="$HOME/.nvm"
 mkdir -p "$NVM_DIR"
 # shellcheck disable=SC1091
-source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
-nvm install --lts
-nvm alias default 'lts/*'
-npm install -g opencode-ai @playwright/cli
+if source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" && nvm install --lts && nvm alias default 'lts/*'; then
+  npm install -g opencode-ai @playwright/cli || warn 'No se pudieron instalar todos los paquetes de Node.'
+else
+  warn 'No se pudo configurar Node con nvm.'
+fi
 
-mkdir -p "$HOME/Documents/Programming/Projects"
+mkdir -p "$HOME/Documents/Programming/Projects" || fail "$?" 'No se pudo crear la carpeta de proyectos.'
 
 ###############################################################################
 log "GitHub"
 ###############################################################################
 if ! gh auth status >/dev/null 2>&1; then
-  gh auth login --web --git-protocol https < /dev/tty
+  gh auth login --web --git-protocol https < /dev/tty || warn 'No se pudo iniciar sesión en GitHub.'
 fi
-gh auth setup-git
+gh auth setup-git || warn 'No se pudo configurar Git para GitHub.'
 
 ###############################################################################
 log "Skills de Claude Code"
@@ -91,16 +121,23 @@ log "Skills de Claude Code"
 # Repo privado: va después de gh auth
 SKILLS="$HOME/claude-skills"
 if [[ -d "$SKILLS/.git" ]]; then
-  git -C "$SKILLS" pull --ff-only
+  git -C "$SKILLS" pull --ff-only || warn 'No se pudo actualizar claude-skills.'
 else
-  gh repo clone fernandogbz/claude-skills "$SKILLS"
+  gh repo clone fernandogbz/claude-skills "$SKILLS" || warn 'No se pudo clonar claude-skills.'
 fi
 if [[ -d "$SKILLS/skills" ]]; then
-  mkdir -p "$HOME/.claude/skills"
-  cp -R "$SKILLS"/skills/* "$HOME/.claude/skills/"
-  for d in "$HOME"/.claude/skills/*/scripts; do
-    [[ -f "$d/package.json" ]] && (cd "$d" && npm install --silent)
-  done
+  if mkdir -p "$HOME/.claude/skills" && cp -R "$SKILLS"/skills/* "$HOME/.claude/skills/"; then
+    for d in "$HOME"/.claude/skills/*/scripts; do
+      if [[ -f "$d/package.json" ]]; then
+        (cd "$d" && npm install --silent) || warn "No se pudieron instalar las dependencias de $d."
+      fi
+    done
+  else
+    warn 'No se pudieron copiar las skills de Claude Code.'
+  fi
+else
+  warn 'No se encontró la carpeta de skills de Claude Code.'
 fi
 
+[[ "$incomplete" == 0 ]] || fail 1 'Configuración incompleta. Revisa los errores de arriba antes de volver a correr el script.'
 log "Listo. Cierra y abre la terminal para que cargue la configuración nueva."
