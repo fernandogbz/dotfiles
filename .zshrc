@@ -15,7 +15,14 @@ path=("$HOME/.local/bin" "$HOME/.bun/bin" $path)
 
 # Node (nvm instalado con Homebrew)
 export NVM_DIR="$HOME/.nvm"
-[[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ]] && source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+_dotfiles_brew_prefix="${HOMEBREW_PREFIX:-}"
+if [[ -z "$_dotfiles_brew_prefix" ]] && command -v brew >/dev/null 2>&1; then
+  _dotfiles_brew_prefix="$(command brew --prefix 2>/dev/null)" || _dotfiles_brew_prefix=
+fi
+if [[ -n "$_dotfiles_brew_prefix" && -s "$_dotfiles_brew_prefix/opt/nvm/nvm.sh" ]]; then
+  source "$_dotfiles_brew_prefix/opt/nvm/nvm.sh"
+fi
+unset _dotfiles_brew_prefix
 
 # oh-my-zsh
 plugins=(git)
