@@ -10,7 +10,6 @@ brew "nvm"
 brew "bun"
 brew "python@3.12"
 brew "ffmpeg"
-brew "awscli"
 brew "cloudflared"
 
 # Bases de datos (se instalan, no se inician solas: `brew services start <nombre>`)
@@ -28,21 +27,12 @@ cask "warp"
 cask "postman"
 cask "mongodb-compass"
 cask "mysqlworkbench"
-cask "virtualbox"
-cask "wireshark-app"
-cask "gns3"
-cask "temurin@17"
-cask "font-jetbrains-mono"
 
 # Navegadores
 cask "brave-browser"
 
 # Trabajo
 cask "microsoft-office"
-cask "microsoft-teams"
-cask "microsoft-outlook"
-cask "onedrive"
-cask "zoom"
 
 # Proton y redes
 cask "proton-drive"
@@ -52,7 +42,6 @@ cask "protonvpn"
 cask "cloudflare-warp"
 
 # Multimedia y diseño
-cask "adobe-creative-cloud"
 cask "capcut"
 cask "vlc"
 
@@ -63,6 +52,5 @@ cask "epic-games"
 
 # Utilidades (equivalentes Mac de cosas que Windows trae)
 cask "keka"                   # reemplazo de WinRAR
-cask "free-download-manager"
 cask "rectangle"              # acomodar ventanas como Win + flechas
 cask "maccy"                  # historial del portapapeles como Win + V
