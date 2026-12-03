@@ -43,6 +43,7 @@ Los ajustes del Mac (Dock, Finder, teclado) no se tocan: quedan como vienen de f
 | `windows/winget.json` | Apps de Windows |
 | `windows/profile.ps1` | Perfil de PowerShell (mismos aliases) |
 | `.gitconfig`, `.gitignore_global` | Git, en ambos sistemas |
+| `tests/` | Pruebas de los scripts con programas simulados (no instalan nada). En el Mac: `bash tests/bootstrap-macos.sh` |
 
 Los archivos se **enlazan** (symlink): si cambias `.zshrc` o `.gitconfig`, el cambio queda en este repo. Si ya existe un archivo de configuración, el instalador lo guarda como `.bak`, `.bak.1`, etc., sin pisar respaldos anteriores.
 
