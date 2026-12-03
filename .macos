@@ -117,7 +117,7 @@ else
   warn 'No se pudo configurar Node con nvm.'
 fi
 
-mkdir -p "$HOME/Documents/Programming/Projects" || fail "$?" 'No se pudo crear la carpeta de proyectos.'
+mkdir -p "$HOME/Developer" || fail "$?" 'No se pudo crear la carpeta de proyectos.'
 
 ###############################################################################
 log "GitHub"

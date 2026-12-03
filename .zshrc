@@ -1,6 +1,6 @@
 # ~/.zshrc -> ~/dotfiles/.zshrc
 export DOTFILES="$HOME/dotfiles"
-export PROJECTS="$HOME/Documents/Programming/Projects"
+export PROJECTS="$HOME/Developer"
 export ZSH="$HOME/.oh-my-zsh"
 
 # Historial

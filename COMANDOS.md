@@ -7,7 +7,7 @@ En el Mac viven en `.zshrc`; en Windows, en `windows/profile.ps1`.
 
 | Comando | Qué hace | Ejemplo |
 | --- | --- | --- |
-| `pj` | Va a la carpeta de proyectos (`~/Documents/Programming/Projects`) y la lista | `pj` |
+| `pj` | Va a la carpeta de proyectos y la lista (Mac: `~/Developer`; Windows: `~/Documents/Programming/Projects`) | `pj` |
 | `mg <carpeta>` | Crea una carpeta y entra en ella | `mg nuevo-proyecto` |
 | `cdl <carpeta>` | Entra a una carpeta y lista su contenido | `cdl src` |
 | `up` | Actualiza todos los programas (Mac: `brew update/upgrade/cleanup`; Windows: `winget upgrade --all`) | `up` |
